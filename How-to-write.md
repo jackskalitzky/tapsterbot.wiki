@@ -97,3 +97,5 @@ If the whiteboard surface is wet, the ink may not apply properly. Wipe down the 
 Make sure that the marker hasn't gone dry. Forgetting to put a cap on the marker can cause it to dry out in a few hours.
 
 Adjust the drawHeight level in config.js. A lower value drops the marker closer to the whiteboard, which causes it to press more firmly and potentially draw better. Because dry erase marker tips flatten out over time, it may be necessary to adjust this value so that the marker tip continues to reach the whiteboard. This should only be adjusted by about .5-1 at a time. Making the marker press too firmly into the whiteboard can place too much strain on the servos and cause them to stop working.
+
+Adjust the location that you are writing in. Due to the design of the Tapsterbot, it has some difficulty writing outside of the recommended 80mm by 95mm rectangle. If possible, keep your writing inside this rectangle for the most legible and best text.
