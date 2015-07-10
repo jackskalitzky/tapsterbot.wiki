@@ -84,6 +84,7 @@ Tapsterbot also supports writing in cursive. Here is a quick summary of how to d
 
 Select one of the Script fonts and input your text.
 Currently, cursive is only supported for one line of text at a time.
+
 ![Fancy.](http://puu.sh/iUuN3/281c535162.png)
 
 Adjust as needed.
