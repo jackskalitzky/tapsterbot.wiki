@@ -78,7 +78,7 @@ ________
 
 ### TypeError: Cannot read property 'length' of undefined
 
-Something is messed up with the grouping. Ungroup several times, and then regroup the objects once. If that doesn't solve the issue, open up the XML Editor (Edit > XML Editor or Ctrl+Shift+X) and find the start of the groups (marked by <svg:g id=... />). Ungroup everything and regroup.
+Something is messed up with the grouping. Ungroup several times, and then regroup the objects once. If that doesn't solve the issue, open up the XML Editor (Edit > XML Editor or Ctrl+Shift+X) and find the start of the groups (marked by \<svg:g id=... /\>). Ungroup everything and regroup.
 
 ### The console displays [1, 0, 0, 0] several times and nothing happens
 
