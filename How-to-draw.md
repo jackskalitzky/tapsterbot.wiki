@@ -29,7 +29,7 @@ For this tutorial, I drew a smiley face.
 
 ![A photorealistic drawing of myself when I get to watch Tapsterbot draw](http://puu.sh/iUeCf/20917ad22d.png)
 
-### Step 3: Miscellaneous Adjustments
+### Step 3: Miscellaneous adjustments
 
 Depending on how you drew your picture, the .svg file might have path data, object data, or a mixture of both. Tapsterbot deals only with path data, so to be safe we have to convert all data to path data. 
 
