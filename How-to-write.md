@@ -83,3 +83,7 @@ Something is messed up with the grouping. Ungroup several times, and then regrou
 ### The console displays [1, 0, 0, 0] several times and nothing happens
 
 Something is messed up with the grouping. See above.
+
+### The text comes out very poorly
+
+Double check your document size. If the canvas is too large or too small the text the Tapsterbot draws may be drastically different from the one you expected. Make sure that the zoom level is at 100%, so you can see how the writing actually should look. If possible, increase the size of the drawing, so that there is more room for error. If these do not fix the problem, try changing the delay value in config.js. A higher value means the robot takes more time to draw each point, so the end result is a smoother character. You can also manually edit the nodes in the drawing path. Adding additional nodes keeps Tapsterbot on target and improves writing quality.
