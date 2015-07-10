@@ -72,6 +72,7 @@ Tapsterbot will begin writing right away.
 It is done. Tapsterbot has produced a beautifully illuminated message of your choice. Try not to become overwhelmed as you take it all in.
 
 ![Flawless](http://puu.sh/iUjz2/a40d3d3dbf.png)
+________
 
 ## Troubleshooting
 
