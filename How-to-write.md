@@ -74,6 +74,35 @@ It is done. Tapsterbot has produced a beautifully illuminated message of your ch
 ![Flawless](http://puu.sh/iUjz2/a40d3d3dbf.png)
 ________
 
+## Writing In Cursive
+
+Tapsterbot also supports writing in cursive. Here is a quick summary of how to do so.
+
+### Step 1: EggBot
+### Step 2: Configure Inkscape
+### Step 3: Hershey Text
+
+Select one of the Script fonts and input your text.
+Currently, cursive is only supported for one line of text at a time.
+![Fancy.](http://puu.sh/iUuN3/281c535162.png)
+
+Adjust as needed.
+
+![Fancier.](http://puu.sh/iUva1/e90e6401bb.png)
+
+### Step 4: Miscellaneous Adjustments
+### Step 5: Telling Tapsterbot to write in cursive
+
+The same basic procedure is followed; however, when calling the svg.drawSVG method, an extra "true" parameter is added at the end, after the filepath. This tells Tapsterbot to connect each path.
+
+![Like so](http://puu.sh/iUv3Y/610b1587da.png)
+
+### Step 6: The final product
+
+Beautiful cursive, custom written just for you.
+
+![Faaaaancy.](http://puu.sh/iUvPg/8c65640585.png)
+
 ## Troubleshooting
 
 ### TypeError: Cannot read property 'length' of undefined
