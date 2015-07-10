@@ -87,3 +87,13 @@ Something is messed up with the grouping. See above.
 ### The text comes out very poorly
 
 Double check your document size. If the canvas is too large or too small the text the Tapsterbot draws may be drastically different from the one you expected. Make sure that the zoom level is at 100%, so you can see how the writing actually should look. If possible, increase the size of the drawing, so that there is more room for error. If these do not fix the problem, try changing the delay value in config.js. A higher value means the robot takes more time to draw each point, so the end result is a smoother character. You can also manually edit the nodes in the drawing path. Adding additional nodes keeps Tapsterbot on target and improves writing quality.
+
+### The marks are streaky, inconsistent, or otherwise messed up
+
+There are several reasons this could be happening. If the whiteboard surface gets too gummed up with dry erase particles, the marker won't be able to draw as clearly. Wiping the whiteboard down with Windex usually fixes this.
+
+If the whiteboard surface is wet, the ink may not apply properly. Wipe down the whiteboard with a dry paper towel to get off any water that may be present.
+
+Make sure that the marker hasn't gone dry. Forgetting to put a cap on the marker can cause it to dry out in a few hours.
+
+Adjust the drawHeight level in config.js. A lower value drops the marker closer to the whiteboard, which causes it to press more firmly and potentially draw better. Because dry erase marker tips flatten out over time, it may be necessary to adjust this value so that the marker tip continues to reach the whiteboard. This should only be adjusted by about .5-1 at a time. Making the marker press too firmly into the whiteboard can place too much strain on the servos and cause them to stop working.
