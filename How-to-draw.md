@@ -1,0 +1,60 @@
+## Drawing With Tapsterbot: A Tutorial
+
+Pushing buttons and beating Angry Birds is fun and all, but Tapsterbot comes with some more interesting functionalities. Most notably, it can create beautiful works of art from a simple .svg file. Here is a step-by-step guide on how to *tap* into the bot's artistic potential to draw whatever your heart desires.
+
+Requirements: 
+* One (or more!) Tapsterbot with whiteboard inserts and marker holder
+* Inkscape
+* A dry erase marker
+
+### Step 1: Configuring Inkscape
+
+The standard Tapsterbot has a hexagonal base, but for a variety of reasons (simplicity, mainly) the drawing area is confined to an approximately 80mm by 95mm rectangle. It is possible to go outside of this area but your results may vary.
+
+To make things easy on Tapsterbot and ourselves, it's best to draw with these restraints in mind. Opening up the Document Properties in Inkscape (File > Document Properties or Ctrl+Shift+D) allows us to set the document width and height to 80mm by 95mm, giving us a canvas that is 1:1 with Tapsterbot's.
+
+![Editing the document properties] (http://puu.sh/iTe5k/e1927c1edf.png)
+
+Setting the default units to mm is also helpful, but not required.
+
+The other units are fully supported and it is possible to work with a canvas that is larger or smaller than Tapsterbot's, but the end drawing will probably not be as good.
+
+### Step 2: Art
+
+This is the fun part. Here, you are limited only by your artistic merit, so draw to your heart's content. Feel free to utilize any of Inkscape's tools, but remember that Tapsterbot does not support fill or multicolored drawings (yet). Text is supported, but the proper way of adding text is a bit more complicated and will be addressed later.
+
+With Tapsterbot, it's important to remember that bigger is generally better. For the best looking drawing, it's good to make everything as large as possible so that the marker's stroke width doesn't mess things up. Also remember that if you're drawing at a zoom level greater than 100%, your drawing will come out smaller than expected.
+
+For this tutorial, I drew a smiley face.
+
+![A photorealistic drawing of myself when I get to watch Tapsterbot draw](http://puu.sh/iUeCf/20917ad22d.png)
+
+### Step 3: Miscellaneous Adjustments
+
+Depending on how you drew your picture, the .svg file might have path data, object data, or a mixture of both. Tapsterbot deals only with path data, so to be safe we have to convert all data to path data. 
+
+This is easily accomplished with Inkscape. Select all of the components of the drawing and convert them with Object To Path (Path > Object to Path or Ctrl+Shift+C). Now all of the data is in a format that Tapsterbot can read with ease.
+
+But, if you manipulated the components at all during the drawing process, it's likely that there are some transformations that are making things hard on our robot, who prefers to take things at face-value.
+
+To get rid of these, select all of the components again. Ungroup them (Object > Unroup or Ctrl+Shift+G) and then Group them (Object > Group or Ctrl+G). This applies the transformations to all the points and updates the path data, just as Tapsterbot likes it. 
+
+With these preparations made, we're ready to pass the torch to our robotic Raphael. Save the image wherever you want and copy the filepath. It's time to draw.
+
+### Step 4: Telling Tapsterbot to draw
+
+Now that we've got an .svg file full of path data just waiting to be converted into a whiteboard picture, we need to give it to Tapsterbot so that he can work his magic.
+
+Open the command line interface of your choosing and navigate to the Tapsterbot files. We specifically want to be inside the src folder, which is currently in Tapsterbot/software. From there, launch the bot.js file with node. Assuming everything is plugged in and set up properly, the Tapsterbot is now ready and waiting for your command.
+
+Call the svg.drawSVG method, with the filepath of the image as a parameter (make sure to enclose it in quotes).
+
+![Like so.](http://puu.sh/iTeFK/ae10644676.png)
+
+Tapsterbot will jump into action and rapidly produce your dream drawing.
+
+### Step 5: The final product
+
+After a long and arduous process, the drawing is finally complete. Brush away any tears of joy that might cloud your vision and gaze upon your masterpiece with pride.
+
+![It's perfect.](http://puu.sh/iUeiB/9c049ae98e.png)
