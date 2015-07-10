@@ -1,0 +1,75 @@
+## Writing With Tapsterbot: A Tutorial
+
+Not only is the Tapsterbot capable of state-of-the-art screen testing and producing artwork that rivals that of the the greatest artists in history, but it is also a fully-functioning scribe and can write in beautiful script. What more could you want from a robot?
+
+Here is a step-by-step guide on how to harness the robot's incredible handwriting for yourself.
+
+Requirements:
+* One Tapsterbot with whiteboard inserts and marker holder
+* Inkscape
+* A dry erase marker
+* [EggBot extension for Inkscape](https://github.com/evil-mad/EggBot/releases/tag/v2.5.0)
+* Optional: A second Tapsterbot, for additional writing fun and to keep me from losing my job
+
+### Step 1: Installing EggBot
+
+Inkscape's default text is useful, but not fully suitable for Tapsterbot. The text is based on the area filled, not the shape itself; since Tapsterbot does not support fill, the text often comes out looking like an outline of a letter rather than simply a letter.
+
+To work around this, we use specially-designed single-stroke fonts. These fonts, usually used for things like engraving, produce text that is comprised of strokes only, with no fill. [This article](http://www.evilmadscientist.com/2011/hershey-text-an-inkscape-extension-for-engraving-fonts/) contains a lot of information on the distinctions between the two and using single-stroke fonts.
+
+To access these single-stroke fonts, the EggBot Inkscape extension is required. It is simple to install from the instructions provided [here](https://github.com/evil-mad/EggBot/releases/tag/v2.5.0).
+
+### Step 2: Configuring Inkscape
+
+Like we did when preparing Tapsterbot to draw, it's good to configure Inkscape to achieve the best results. To make things as easy as possible, edit the document properties (File > Document Properties or Ctrl+Shift+D) so that the Inkscape canvas matches Tapsterbot's canvas (80mm by 95mm).
+
+![Editing the document properties] (http://puu.sh/iTe5k/e1927c1edf.png)
+
+The other units are fully supported and it is possible to work with a canvas that is larger or smaller than Tapsterbot's, but the end result will probably not be as good.
+
+### Step 3: Calligraphy
+
+Open up the Hershey Text menu (Extensions > Render > Hershey Text)
+
+![Opening up Hershey Text](http://puu.sh/iTeVZ/0c059d4c1f.png)
+
+type in what you want the robot to write and choose your font
+
+![So many choices](http://puu.sh/iUgWf/043eec5de9.png)
+
+and apply your changes. After some rendering time your text will appear.
+
+The text may appear offscreen. Pressing 4 will zoom to the text, which you can select and drag to the canvas. From there, you can modify it as you wish.
+
+To modify individual characters and parts of the text, ungroup the text (Path > Ungroup or Ctrl+Shift+G) and select the parts you would like to modify.
+
+Again, keep in mind that bigger text means a more accurate drawing.
+
+![ohai](http://puu.sh/iUhnw/1d6554db66.png)
+
+### Step 4: Miscellaneous Adjustments
+
+There are almost certainly a few transformations affecting your text by this point. These transformations make life difficult for Tapsterbot, so it's best to remove them.
+
+To get rid of these, select all of the text. Ungroup it (Object > Unroup or Ctrl+Shift+G) and then Group it (Object > Group or Ctrl+G). This applies the transformations to all the points and updates the path data, just as Tapsterbot likes it. 
+
+Having done this, the text is ready to be written by Tapsterbot. Save it and copy the filepath.
+
+### Step 5: Telling Tapsterbot to write
+
+Now that we've got an .svg file full of path data just waiting to be converted into whiteboard text, we need to give it to Tapsterbot so that he can work his magic.
+
+Open the command line interface of your choosing and navigate to the Tapsterbot files. We specifically want to be inside the src folder, which is currently in Tapsterbot/software. From there, launch the bot.js file with node. Assuming everything is plugged in and set up properly, the Tapsterbot is now ready and waiting for your command.
+
+Call the svg.drawSVG method, with the filepath of the text as a parameter (make sure to enclose it in quotes).
+
+![Like so.](http://puu.sh/iUhui/b4a50367e5.png)
+
+Tapsterbot will begin writing right away.
+
+### Step 6: The final product
+
+It is done. Tapsterbot has produced a beautifully illuminated message of your choice. Try not to become overwhelmed as you take it all in.
+
+![Flawless](http://puu.sh/iUjz2/a40d3d3dbf.png)
+
