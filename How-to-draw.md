@@ -21,7 +21,7 @@ The other units are fully supported and it is possible to work with a canvas tha
 
 ### Step 2: Art
 
-This is the fun part. Here, you are limited only by your artistic merit, so draw to your heart's content. Feel free to utilize any of Inkscape's tools, but remember that Tapsterbot does not support fill or multicolored drawings (yet). Text is supported, but the proper way of adding text is a bit more complicated and will be addressed later.
+This is the fun part. Here, you are limited only by your artistic merit, so draw to your heart's content. Feel free to utilize any of Inkscape's tools, but remember that Tapsterbot does not support fill or multicolored drawings (yet). Text is supported, but is slightly complicated; [see here](https://github.com/jackskalitzky/tapsterbot/wiki/How-to-write) for more information.
 
 With Tapsterbot, it's important to remember that bigger is generally better. For the best looking drawing, it's good to make everything as large as possible so that the marker's stroke width doesn't mess things up. Also remember that if you're drawing at a zoom level greater than 100%, your drawing will come out smaller than expected.
 
