@@ -127,7 +127,7 @@ _________________________
 
 ###Step 1: Install Node
 
-I would recommend using one of the installers found [here](https://nodejs.org/download/) (this also installs npm). If you would prefer to use another method of installation, look up a tutorial on Google if necessary.
+I would recommend using one of the installers found [here](https://nodejs.org/download/) (this also installs npm). If you would prefer to use another method of installation, look up a tutorial on Google.
 
 ###Step 2: Verify that npm is working
 
