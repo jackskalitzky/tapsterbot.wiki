@@ -235,13 +235,13 @@ If nothing else fixes it, restarting your computer usually helps.
 
 Plug the USB cable into a different port and re-launch.
 
-###When I tell the bot to move to a point, it moves in the wrong direction/to the wrong point/nowhere.
+###When I tell the bot to move to a point, it moves in the wrong direction/to the wrong point/nowhere
 
 The servo to pin wiring is probably messed up. Double check that the servos are connected to the correct pins, and that the wires are oriented properly (black to ground, yellow to signal).
 
 If those are correct and the bot is still messed up, check the calibration values in the config.js file. If they are wrong they will mess up the mapping function and inaccurate values will be returned.
 
-###The arms pop off when the bot moves.
+###The arms pop off when the bot moves
 
 This can happen when the servos exert too much force. Easing algorithms are used to avoid this. Try specifying a different easing algorithm to use, or change the default easing algorithm. This will change the way the bot moves from one point to another, and should prevent the servos from tearing the arms off.
 
