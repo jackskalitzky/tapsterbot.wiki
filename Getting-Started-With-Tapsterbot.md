@@ -6,23 +6,31 @@ Now that you've got your Tapsterbot, all that's left is some quick setup and you
 
 ![Tapsterbot](http://i.imgur.com/qOL44Vp.jpg) 
 
-One pre-assembled Tapsterbot
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;One pre-assembled Tapster
+<br><br>
+<br><br>
 
 ![Arms and stylus holder](http://i.imgur.com/FXPwi3c.jpg)
 
 Six arms (ball bearings attached) and one end effector with stylus
+<br><br>
+<br><br>
 
 ![Alligator Clip](http://i.imgur.com/17VqlWr.jpg)
 
-One alligator clip
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;One alligator clip
+<br><br>
+<br><br>
 
 ![USB Cable](http://i.imgur.com/IXE2F9g.jpg)
 
-One USB cable
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;One USB cable
+<br><br>
+<br><br>
 
 ![Power supply](http://i.imgur.com/CfClC5Q.jpg)
 
-One power supply (design may vary)
+One power supply (9V - 1A -- design may vary)
 
 [The Arduino IDE](https://www.arduino.cc/en/Main/Software)
 _______________
@@ -43,31 +51,35 @@ The next step is to attach the end effector to the arms. Make sure that the scre
 
 The third step is to attach the alligator clip. First, plug one end into the ground on the daughter board.
 
-![Plugging in ground](http://i.imgur.com/9KqgJdt.jpg)
+![Plugging in ground](http://puu.sh/j1Ln9/fc931b28ca.jpg)
+
+<br><br>
 
 Then clip the other end to the top of the stylus.
 
 ![Clipping](http://i.imgur.com/XXM0EHf.jpg)
 
-This allows the stylus to function properly -- without it, most screens would not recognize Tapsterbot's tapping.
+This allows the stylus to function properly -- without it, most screens would not recognize Tapster's tapping.
 
 ###Step 4: Plug everything in
 
-Plug the Type B USB connector (the rounder one) into the back of the Arduino motherboard. Plug the Type A connector (the rectangular one) into your computer.
+Plug the Type B USB connector (the squarer one) into the back of the Arduino motherboard. Plug the Type A connector (the rectangular one) into your computer.
 
 ![USB](http://i.imgur.com/V4qxN9L.jpg)
+<br><br>
 
 Then, plug the power supply's barrel plug into the back of the motherboard, and plug the other end into an outlet.
 
 ![Power](http://i.imgur.com/tncyHIV.jpg)
 
+<br><br>
 If everything is working properly, you should see some lights come on.
 
 ![Success](http://i.imgur.com/UaIF1zU.jpg)
 
 ###Step 5 (Optional): Double check the pin connections
 
-The standard Tapsterbot currently uses 3 servos. These servos are connected to pins 9, 10, and 11 on the daughterboard. If, for some reason, these come unplugged, or are plugged in incorrectly, Tapsterbot will not work right.
+The standard Tapster currently uses 3 servos. These servos are connected to pins 9, 10, and 11 on the daughterboard. If, for some reason, these come unplugged, or are plugged in incorrectly, Tapster will not work right.
 
 Here is an image showing which servo corresponds to which pin.
 
@@ -125,23 +137,28 @@ Open up the command line interface of your choosing and type `npm -v`. If npm wa
 
 ###Step 4: Install the Tapsterbot dependencies
 
-Using the command line, navigate to the Tapsterbot software folder. Then, type `npm install` to install the modules that Tapsterbot requires to run.
+Using the command line, navigate to the Tapsterbot software folder. Then, type `npm install` to install the modules that Tapster requires to run.
 
 ![Dependencies](http://puu.sh/j1Avb/0fefe291a4.png)
 
 _____________________
 
-#Configuring Tapsterbot
+#Configuring Tapster
 
-Tapsterbot's configuration file is config.js, located in the software folder, which you are free to edit. Many of the values should be left alone -- these are marked as such. The rest you can modify to change the speed, accuracy, and smoothness of the Tapsterbot's functions. 
+Tapster's configuration file is config.js, located in the software folder, which you are free to edit. Many of the values should be left alone -- these are marked as such. The rest you can modify to change the speed, accuracy, and smoothness of the Tapster's functions. 
 
-* **e**, **f**, **re**, and **rf** are the lengths of components of Tapsterbot. They are used for inverse kinematics calculations and should not be changed. 
-* The **in_min** and **in_max** values for all three servos are used for mapping points. They should not be changed.
+
+###Do not change:
+* **e**, **f**, **re**, and **rf** are the lengths of components of Tapster. Tapster is a delta robot, which uses inverse kinematics to calculate the angles to move to. e, f, re, and rf are values that are necessary for calculating these angles -- for more information on inverse kinematics and the way delta robots work, see [this](http://forums.trossenrobotics.com/tutorials/introduction-129/delta-robot-kinematics-3276/) post on TrossenRobotics.
+* The **in_min** and **in_max** values for all three servos are used for mapping points. 
+* The **baseWidth** and **baseHeight** are the dimensions of drawing area of the baseplate. Although the full baseplate is larger than these values would lead you to believe, Tapster can only reliably reach part of the baseplate because of the way it is designed. These values are used for mapping points, and should not be changed.
+
+
+###Change as needed:
 * The **out_min** and **out_max** values for all three servos are also used for mapping points; however, they change from servo to servo and so should be changed after calibrating each servo (see below). **Default**: 0, 90
-* The **baseWidth** and **baseHeight** are the dimensions of drawing area of the baseplate. Although the full baseplate is larger than these values would lead you to believe, Tapsterbot can only reliably reach part of the baseplate because of the way it is designed. These values are used for mapping points, and should not be changed.
-* **penHeight** is the default z-level that the robot should move to. A higher value raises the pen, and a lower value lowers it. Change as needed. **Default**: -140
+* **penHeight** is the default z-level that the robot should move to. A higher value raises the pen, and a lower value lowers it. **Default**: -140
 * **drawHeight** is the z-level that the robot should draw at. It is used when using the whiteboard insert and dry erase markers. Because dry erase markers lose their tip after being used frequently, this value might need to be changed over time. A higher value raises the marker and a lower value lowers it. **Default**: -152.5
-* **delay** is the amount of delay to be used in SVGReader commands. Each command will take *delay* milliseconds or more to complete. A higher value of delay will result in more accurate and smoother drawings, at the expense of making it slower; a lower value will result in a less accurate and less smooth drawing, but will be much faster. Change as needed. **Default**: 150
+* **delay** is the amount of delay to be used in SVGReader commands. Each command will take *delay* milliseconds or more to complete. A higher value of delay will result in more accurate and smoother drawings, at the expense of making it slower; a lower value will result in a less accurate and less smooth drawing, but will be much faster. **Default**: 150
 * **defaultEaseType** is the default easing algorithm to be used when none is specified. For the list of easing algorithms, look at motion.js. A value of "none" means that unless specified, no easing algorithm should be used. **Default**: "linear"
 
 It is possible to specify a configuration file other than the default config.js. When launching bot.js, input the path to the config file as a string parameter.
@@ -151,6 +168,8 @@ It is possible to specify a configuration file other than the default config.js.
 Navigate to the src folder and type `node bot.js`. This will power the robot and make it listen to any commands that you give it.
 
 ![Launch](http://puu.sh/j1AZ4/f600e9c693.png)
+<br><br>
+<br><br>
 
 To specify a configuration file other than the default one, put the path to the file as a string parameter.
 
@@ -158,19 +177,25 @@ To specify a configuration file other than the default one, put the path to the 
 
 ###Step 2: Calibrate the servos
 
-The Hi-Tec 311 servos, which are used in the current design of Tapsterbot, require some calibration to be done to ensure the highest level of precision possible. To do this, first remove the arms.
+The Hi-Tec 311 servos, which are used in the current design of Tapster, require some calibration to be done to ensure the highest level of precision possible. To do this, first remove the arms.
 
 Once that is done, you can begin to calibrate the servos. The goal is to figure out at what values the servo mounts are completely horizontal and completely vertical, and then input those values into the config file to be used in a mapping function.
 
 Use the `to` command to move the servos.
 
 ![Like so](http://puu.sh/j1JGP/d985ec1495.png)
+<br><br>
+<br><br>
 
 ![Horizontal](http://puu.sh/j1DbV/8d67185ac7.jpg)
 
 This is what the the mount should look like at its out_min value
+<br><br>
+<br><br>
 
 ![Vertical](http://puu.sh/j1DDy/529893235b.jpg)
+<br><br>
+<br><br>
 
 This is what the mount should look like at its out_max value
 
@@ -178,23 +203,23 @@ The values should be put in config.js in the out_min and out_max variables for e
 
 ______________________
 
-#Testing Tapsterbot
+#Testing Tapster
 
 ###Step 1: Launch bot.js
 
 ###Step 2: Call some test functions
 
-Tapsterbot comes with a wide array of functions that can be used to test itself. You can tell it to move to specific points using the `go` command (ex: go([0, 0, -140])); you can tell it to draw a square with any sidelength (ex: draw.drawSquare(40)); you can tell it to draw an image from an .svg file (ex: svg.drawSVG("C:/Projects/Tapsterbot/software/src/example/tutorial.svg"); or you can try some of the other methods found in bot.js, draw.js, and SVGReader.js.
+Tapster comes with a wide array of functions that can be used to test itself. You can tell it to move to specific points using the `go` command (ex: go([0, 0, -140])); you can tell it to draw a square with any sidelength (ex: draw.drawSquare(40)); you can tell it to draw an image from an .svg file (ex: svg.drawSVG("C:/Projects/Tapsterbot/software/src/example/tutorial.svg"); or you can try some of the other methods found in bot.js, draw.js, and SVGReader.js.
 
 Keep in mind that if you call any functions from the latter two files you have to call them using an instantiated object of that file (ex: draw.drawCircle for draw.js and svg.hello for SVGReader.js).
 
-For more information about using Tapsterbot's functions, check out the other pages of this wiki.
+For more information about using Tapster's functions, check out the other pages of this wiki.
 
-![The Tapsterbot grid](http://puu.sh/j1F3Q/5fe6b4627a.jpg)
+![The Tapster grid](http://puu.sh/j1F3Q/5fe6b4627a.jpg)
 
-The Tapsterbot board's center corresponds to (0, 0), and the rest of the board is arranged like a standard graph. The upper right hand corner is the first quadrant and is +,+; the upper left hand corner is the second quadrant and is -,+; and so on. If the movement of the bot does not match up to this graph, something is probably wrong. Look at the troubleshooting section for more detail.
+The Tapster board's center corresponds to (0, 0), and the rest of the board is arranged like a standard graph. The upper right hand corner is the first quadrant and is +,+; the upper left hand corner is the second quadrant and is -,+; and so on. If the movement of the bot does not match up to this graph, something is probably wrong. Look at the troubleshooting section for more detail.
 
-At this point, everything should be working properly and you're ready to use Tapsterbot!
+At this point, everything should be working properly and you're ready to use Tapster!
 
 ____________________
 #Troubleshooting
@@ -220,4 +245,3 @@ If those are correct and the bot is still messed up, check the calibration value
 This can happen when the servos exert too much force. Easing algorithms are used to avoid this. Try specifying a different easing algorithm to use, or change the default easing algorithm. This will change the way the bot moves from one point to another, and should prevent the servos from tearing the arms off.
 
 Side note: No lasting damage is done when the arms pop off. Magnets are used so that the arms will fall off rather than break in two when put under too much pressure.
-
