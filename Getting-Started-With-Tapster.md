@@ -1,6 +1,6 @@
-Now that you've got your Tapsterbot, all that's left is some quick setup and you'll be ready to tap away to your heart's content. This shouldn't take more than 15 minutes.
+Now that you've got your Tapster, all that's left is some quick setup and you'll be ready to tap away to your heart's content. This shouldn't take more than 15 minutes.
 
-#Setting Up Tapsterbot
+#Setting Up Tapster
 
 ##Components:
 
