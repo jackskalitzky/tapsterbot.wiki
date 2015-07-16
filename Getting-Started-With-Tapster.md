@@ -91,6 +91,8 @@ _________________
 
 ##Loading Firmata
 
+Each bot should come with Firmata already loaded on the motherboard; however, it's good to double check that this is the case and hopefully avoid some nasty errors.
+
 ###Step 1: Download and install the Arduino IDE
 
 Set-up is straightforward. The IDE is found [here](https://www.arduino.cc/en/Main/Software).
@@ -214,7 +216,7 @@ Tapster comes with a wide array of functions that can be used to test itself. Yo
 Keep in mind that if you call any functions from the latter two files you have to call them using an instantiated object of that file (ex: draw.drawCircle for draw.js and svg.hello for SVGReader.js).
 
 For more information about using Tapster's functions, check out the other pages of this wiki.
-
+____
 ![The Tapster grid](http://puu.sh/j1F3Q/5fe6b4627a.jpg)
 
 The Tapster board's center corresponds to (0, 0), and the rest of the board is arranged like a standard graph. The upper right hand corner is the first quadrant and is +,+; the upper left hand corner is the second quadrant and is -,+; and so on. If the movement of the bot does not match up to this graph, something is probably wrong. Look at the troubleshooting section for more detail.
