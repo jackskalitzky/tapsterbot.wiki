@@ -196,10 +196,9 @@ This is what the the mount should look like at its out_min value
 <br><br>
 
 ![Vertical](http://puu.sh/j1DDy/529893235b.jpg)
-<br><br>
-<br><br>
 
 This is what the mount should look like at its out_max value
+<br><br>
 
 The values should be put in config.js in the out_min and out_max variables for each servo. 
 
